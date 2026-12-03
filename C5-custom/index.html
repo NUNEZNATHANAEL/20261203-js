@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>C5-custom </title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 1. 初期ローディング画面-->
+  <div id="loading">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- 2. メインコンテンツ -->
+  <div id="main">
+    <p>ハートをクリックしてチャージ</p>
+    <p>変化中でもクリックするとリスタート</p>
+
+    <!-- ハートボタンエリア -->
+    <div id="heart-container" role="button" tabindex="0" aria-label="ハートをチャージする">
+      <svg class="heart-svg" viewBox="0 0 100 90">
+        <defs>
+          <!-- 下から上へ塗りつぶすためのマスク（高さをJSで変化させる） -->
+          <clipPath id="heart-clip">
+            <rect id="fill-rect" x="0" y="90" width="100" height="0" />
+          </clipPath>
+        </defs>
+
+        <!-- 背景：枠線だけのハート -->
+        <path class="heart-outline" d="M50 85 C50 85 5 55 5 27.5 C5 13 16.5 3 30 3 C39 3 46.5 8 50 15 C53.5 8 61 3 70 3 C83.5 3 95 13 95 27.5 C95 55 50 85 50 85 Z" />
+
+        <!-- 前景：赤く塗りつぶされるハート（clipPathで切り抜き） -->
+        <path class="heart-fill" clip-path="url(#heart-clip)" d="M50 85 C50 85 5 55 5 27.5 C5 13 16.5 3 30 3 C39 3 46.5 8 50 15 C53.5 8 61 3 70 3 C83.5 3 95 13 95 27.5 C95 55 50 85 50 85 Z" />
+      </svg>
+
+      <!-- パーセント表示 -->
+      <div id="heart-percent">0%</div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
